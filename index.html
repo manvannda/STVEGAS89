@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="km" class="bg-[#440a0a]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STVEGAS89</title>
+    <meta name="description" content="វិចិត្រសាលហ្គេមស្លុតអនឡាញដែលមានការឆ្លើយតបជាមួយហ្គេមពី JILI និង Pragmatic Play។">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAYCAMAAADeQm2wAAABnlBMVEVHcEz///9xQxV/UQ388QD1tgAuAADIxxzNWxoYEwPnqS/fjykvLhsREAB/ThKPYR9eOQ5pMwnhhwiwaAbOMALEiVq9u4j0xhgxMBlLQifezI7XajXZwL3Z1Z1mCQCJMQVGCwCBNwWURQnAnl6pYQr1yhGmTQlnPgCUVQ3eqW3Qh0aqdTScZCjooACtjUjSQwqShD7ayZHZchXeeke5ci/qpg//+fqzpwttAwCGUhrxAQKZAQC/tAN3bg66rAsAABd2AAB6GQaIBgK2WRNZCwNnYBKQiAhkHAThKApHHAhJKRaCdw9fKw51ZhFcWBTXxQCXjBNMSBXOvwGqk0s1NCKsngUDEReLMAigKwl2QRc4BwE6Jw3efiCrbUtYQhS8exZ9AAANAAjhzwAjHBCgkwTMUxvSnjOfb1FxWB9vLgOaTgfDMQ/QLgrjDwR5MgvVCQG7MxH7AAL21AldWlWloINmaGuCf3PtswmfgUGYOSasOw7fniL4ny7KtQCqCgXJswDHmG36vJy9gzCgdSa3QhrFwrbIuQDz8+Xeb2OeFyPmhd5zAAAAN3RSTlMABofSDRcHAS0tVjo7IPj8aqaq3hDtdojk/Yb8PKLxuuuqycj0xbhT6+2nkOPnpkyb9MbeqMKBXlqNgAAAAbtJREFUKJGNkeVvG0EQxcd2fGBMGqY2TZm5e8x3ZmbGOEoUh7Gctin8170qbeRzVKnzad/7rXZ23gD8d7ld/wC4C9y7R0/ANXEZwfQRAa+eY87dK8Ns+hE4CXi9ALDgJuCWlU/MTWEv5n+svFz8vghwn/jrjzhHAObO9p+dsD+bmcOD/cfzpwR2bgM+vukgnx7uHegnNfr4eK8VU9gHXsfazd/QPe6vz8xms51UptfrNb5k6+Hw7Ewm4zPHcq77jQRKt3OxCN9NpPl2uxLpiokE76MJsD0sdQUkCmKHQ3w6ZUS4rMDl0xwfvQtgu/fZML6JnCjmcjrSjSQXe/9RR7kkPWn2tH/ihWQ+mc/H4ymE4gKKxVMRJOirdvOz+J1apRWO0iuq2qhWq6qqlqKhVic8ej6p10+Xta87/S2mH2S2+jvboTLtIy+CdUyGtpmgygSDzLsNZiNEO7CB+MY2owr7gdWK7Nsi+6Y0Zk1+tKjIgWZAaxYUqWC3LgyH29R6gyrUA9qatIyZ2gKvS5QsybISkKVr+DD0LlEUVa5oFHWVHIamIj321dqNKY/5qAXCH0l6bDYchtjgtYHzLxr7XOCuNVJTAAAAAElFTkSuQmCC">
+    <!-- Tailwind CSS CDN for a responsive and clean design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khmer+OS+Battambang&display=swap">
+    <style>
+        
+        body {
+            font-family: 'Khmer OS Battambang', sans-serif;
+        }
+        /* Custom styles for the toast notification */
+        #toast-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            pointer-events: none;
+        }
+        #toast-notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .banner-container {
+            overflow: hidden;
+            border-radius: 1.5rem;
+            position: relative;
+        }
+        .banner-wrapper {
+            display: flex;
+            transition: transform 1s ease-in-out;
+        }
+        .banner-wrapper img {
+            width: 100%;
+            flex-shrink: 0;
+        }
+        .game-card {
+            background: linear-gradient(145deg, #1f2937, #374151);
+        }
+        .game-card-image {
+            height: 200px; /* Fixed height for consistent card size */
+            width: 100%;
+            object-fit: cover;
+        }
+        /* Styles for the main header to align logo, title, and user info */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding: 1rem 0;
+        }
+        /* User info container styles */
+        #user-info-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        @media (min-width: 640px) {
+            #user-info-wrapper {
+                flex-direction: row;
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 text-white">
+
+    <!-- Login/Signup Screen -->
+    <div id="login-screen" class="fixed inset-0 flex items-center justify-center bg-[#440a0a] bg-opacity-95 z-50">
+        <div class="bg-gray-800 p-8 rounded-2xl shadow-2xl w-full max-w-md text-center">
+            <!-- Logo with transparent background for the login screen -->
+            <!-- REPLACE THIS SRC WITH YOUR OWN TRANSPARENT LOGO IMAGE -->
+            <!-- Logo size has been increased 3x from the previous version -->
+            <img src="https://backend.stvegas89.com/logo/logo_stvgas.png" alt="និមិត្តសញ្ញា" class="mx-auto mb-6 w-72 h-72 sm:w-96 sm:h-96 object-contain">
+            
+            <h1 class="text-3xl font-bold mb-6 text-white">សូមស្វាគមន៍!</h1>
+            <p class="text-gray-400 mb-6">សូមចូលដើម្បីបន្ត។</p>
+            <form id="login-form">
+                <div class="mb-4 text-left">
+                    <label for="username" class="block text-gray-300 font-semibold mb-2">ឈ្មោះអ្នកប្រើ:</label>
+                    <input type="text" id="username" class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                </div>
+                <div class="mb-6 text-left">
+                    <label for="password" class="block text-gray-300 font-semibold mb-2">ពាក្យសម្ងាត់:</label>
+                    <input type="password" id="password" class="w-full p-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-3 rounded-lg shadow-lg hover:bg-indigo-700 transition duration-300">ចូល / ចុះឈ្មោះ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Game Gallery Content (Hidden until login) -->
+    <div id="main-content" class="max-w-7xl mx-auto hidden">
+        <!-- Main Header with Logo and User Info -->
+        <div class="main-header">
+            <!-- Left side: Logo and Title -->
+            <div class="flex items-center space-x-4">
+                <!-- Logo with transparent background for the main page -->
+                <!-- REPLACE THIS SRC WITH YOUR OWN TRANSPARENT LOGO IMAGE -->
+                <!-- Logo size has been increased 3x from the previous version -->
+                <img src="https://backend.stvegas89.com/logo/logo_stvgas.png" alt="និមិត្តសញ្ញា" class="w-48 h-48 sm:w-60 sm:h-60 object-contain">
+                <h1 class="text-2xl sm:text-4xl font-bold hidden sm:block"></h1>
+            </div>
+            <!-- Right side: User Info and Buttons -->
+            <div id="user-info-wrapper" class="p-4 rounded-xl bg-gray-800 shadow-lg">
+                <div id="user-info" class="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4">
+                    <span id="user-greeting" class="text-lg font-semibold text-white"></span>
+                    <span id="user-credit" class="text-lg font-bold text-green-400"></span>
+                    <div class="flex space-x-2 mt-2 sm:mt-0">
+                        <button id="deposit-btn" class="bg-green-500 text-white font-medium py-2 px-4 rounded-full hover:bg-green-600 transition">ដាក់ប្រាក់</button>
+                        <button id="withdraw-btn" class="bg-red-500 text-white font-medium py-2 px-4 rounded-full hover:bg-red-600 transition">ដកប្រាក់</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Banner Carousel -->
+        <div class="banner-container my-8 shadow-xl">
+            <div id="banner-wrapper" class="banner-wrapper">
+                <!-- Banner images will be added dynamically -->
+            </div>
+        </div>
+
+        <div class="mb-8">
+            <input type="text" id="game-search" placeholder="ត្រងតាមចំណងជើង ឬអ្នកផ្តល់..."
+                   class="w-full p-3 text-gray-700 bg-white border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+        </div>
+        <body>
+    <marquee behavior="scroll" direction="left">
+        លុយបង្វិលឱ្យវិញរៀងរាល់ថ្ងៃចន្ទ 5% 🚀លក្ខខណ្ឌសំរាប់អតិថិជនអត់យកប្រម៉ូសិន អាចដកទាបបំផុតគុណនឹង1ដង🚀ប្រម៉ូសិនណែនាំមិត្តមកលេងទទួលបាន​20%
+    </marquee>
+</body>
+
+        <!-- JILI Games Section -->
+        <h2 class="text-3xl font-bold mt-10 mb-4 text-white">ហ្គេម JILI</h2>
+        <div id="jili-game-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- JILI game cards will be dynamically added here -->
+        </div>
+
+        <!-- Pragmatic Play Games Section -->
+        <h2 class="text-3xl font-bold mt-10 mb-4 text-white">ហ្គេម Pragmatic Play</h2>
+        <div id="pragmatic-play-game-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Pragmatic Play game cards will be dynamically added here -->
+        </div>
+
+        <!-- Fallback Message -->
+        <div id="fallback-message" class="hidden mt-8 p-4 text-center text-red-600 bg-red-100 border border-red-300 rounded-lg" role="alert">
+            <p><strong>ការព្រមាន:</strong> ហ្គេមមិនបានបើកទេ។ កម្មវិធីរុករករបស់អ្នកអាចនឹងទប់ស្កាត់បង្អួចលោត។ សូមពិនិត្យការកំណត់របស់អ្នក។</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg">
+        កំពុងបើកហ្គេម...
+    </div>
+
+    <script>
+        // Array of all game data. Add new games here.
+        // Each object requires a provider, title, url, and a unique image URL.
+        const games = [
+            // JILI Games
+            { id: 1, provider: 'JILI', title: 'Medusa', url: 'https://jiligames.com/PlusIntro/101?showGame=true', image: 'https://storage.googleapis.com/tada-cdn-asia/All-In-One/production/img/jiliPlusPlayer/games/HklsQTpCPg3yxbpCUnzrk6tlhmAF4XJ2uYs6G1Ns.png' },
+            { id: 2, provider: 'JILI', title: 'RomaX', url: 'https://casino-wbgame.jiligames.com/rs2/?ssoKey=2ab502f055cfa1c464dfb3d5f1c5e7d2d7eedf0c&lang=id-ID&gameId=102&legalLang=true&gameId=102&loginFrom=trial&gs=moc.1afafaflj.df-tolsbw-tau&domain_platform=moc.1afafaflj.df-tolsbw-tau&domain_gs=1afafaflj&be=moc.2afafaflj.ipabewbw-tau&iu=true&apiId=2&demo=true', image: 'https://games.okbet.com/wp-content/uploads/2024/09/romax-jili.webp' },
+            { id: 3, provider: 'JILI', title: 'Dragon Treasure', url: 'https://jiligames.com/PlusIntro/46?showGame=true', image: 'https://storage.googleapis.com/tada-cdn-asia/All-In-One/production/img/jiliPlusPlayer/games/na6wvzkVm3sIZzcmB50lz88JloJO2lijWtNpQICv.png' },
+            { id: 4, provider: 'JILI', title: 'Super Ace', url: 'https://jiligames.com/PlusIntro/49?showGame=true', image: 'https://storage.googleapis.com/tada-cdn-asia/All-In-One/production/img/jiliPlusPlayer/games/7ycivbeSFZ2FzMIi4UfVi4vfmALw2iwP3gEaCsmO.png' },
+            { id: 5, provider: 'JILI', title: 'Golden Empire', url: 'https://jiligames.com/PlusIntro/103?showGame=true', image: 'https://storage.googleapis.com/tada-cdn-asia/All-In-One/production/img/jiliPlusPlayer/games/JdZft6x1gjDmu5DZdgRM5SIiYf8ukWR6pXErLONW.png' },
+            { id: 6, provider: 'JILI', title: 'Night City', url: 'https://jiligames.com/PlusIntro/37?showGame=true', image: 'https://storage.googleapis.com/tada-cdn-asia/All-In-One/production/img/jiliPlusPlayer/games/l9tglMO9cITw8GJGwWjGKfyGmMDFW3Y9muWnNsH8.png' },
+            { id: 7, provider: 'JILI', title: 'Money Coming', url: 'https://jiligames.com/PlusIntro/302?showGame=true', image: 'https://storage.googleapis.com/tada-cdn-asia/All-In-One/production/img/jiliPlusPlayer/games/n5LnxPCAJruglnvlflGwWv90X7ONRucIu6kBgNrh.png' },
+            { id: 8, provider: 'JILI', title: 'Boxing King', url: 'https://jiligames.com/PlusIntro/77?showGame=true', image: 'https://storage.googleapis.com/tada-cdn-asia/All-In-One/production/img/jiliPlusPlayer/games/M5LoqW4yYYVmbMs8jrlBWppsFhMDSWqE9yqINrgc.png' },
+            { id: 9, provider: 'JILI', title: 'Crazy 777', url: 'https://jiligames.com/PlusIntro/35?showGame=true', image: 'https://storage.googleapis.com/tada-cdn-asia/All-In-One/production/img/jiliPlusPlayer/games/W0rhf4hboBqVZVD8TMfV7TYULMgRZlVkIUXw1Fqp.png' },
+            { id: 10, provider: 'JILI', title: 'Party Night', url: 'https://jiligames.com/PlusIntro/76?showGame=true', image: 'https://storage.googleapis.com/tada-cdn-asia/All-In-One/production/img/jiliPlusPlayer/games/HUOfU0QDJ01vsAGZM01hPtA4el1bmefvZCPadPrs.png' },
+            { id: 11, provider: 'JILI', title: 'Charge Buffalo', url: 'https://jiligames.com/PlusIntro/259?showGame=true', image: 'https://storage.googleapis.com/tada-cdn-asia/All-In-One/production/img/jiliPlusPlayer/games/AumHgFmKxZ6LpHgzvK5gqbLZyvgeryiYiGp3uigq.png' },
+            { id: 12, provider: 'JILI', title: 'Chin Shi Huang', url: 'https://jiligames.com/PlusIntro/300?showGame=true', image: 'https://storage.googleapis.com/tada-cdn-asia/All-In-One/production/img/jiliPlusPlayer/games/zzmyRGegMynQA2xjpexoeNtH7JHZPmIQJE2qzljd.png' },
+            { id: 13, provider: 'JILI', title: 'Fortune Gems', url: 'https://jiligames.com/PlusIntro/116?showGame=true', image: 'https://storage.googleapis.com/tada-cdn-asia/All-In-One/production/img/jiliPlusPlayer/games/8lYBJBMzSLs2Rb6DTsHe4h8jmBfVeeUElsE8qbWa.png' },
+            { id: 14, provider: 'JILI', title: 'JILI Caishen', url: 'https://casino-wbgame.jiligames.com/cai/?ssoKey=fb3bb0dbd2168d0ec9622440f6abddfcc2fe43e4&lang=en-US&legalLang=true&gameId=144&loginFrom=trial&gs=moc.1afafaflj.df-tolsbw-tau&domain_platform=moc.1afafaflj.df-tolsbw-tau&domain_gs=1afafaflj&be=moc.2afafaflj.ipabewbw-tau&iu=true&apiId=2&demo=true', image: 'https://static.casino.guru/pict/1127491/Jili-Caishen.png?timestamp=1740486065000&imageDataId=1211469&width=320&height=247' },
+
+            // Pragmatic Play Games
+            { id: 15, provider: 'Pragmatic Play', title: 'Master Gems', url: 'https://www.pragmaticplay.com/en/games/master-gems/#', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2t0C2T5eaI7F5qkCTeaO6sX0j_tcmoRpQ5g&s' },
+            { id: 16, provider: 'Pragmatic Play', title: 'Gem Trio', url: 'hhttps://www.pragmaticplay.com/en/games/gem-trio/?gamelang=en&cur=USD', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBTIjlnJ8gfvA5Q9daKJLtd_0stxRQJ_b_dw&s' },
+            { id: 17, provider: 'Pragmatic Play', title: 'Gates of Hades', url: 'https://www.pragmaticplay.com/en/games/zeus-vs-hades-gods-of-war/', image: 'https://www.playcasino.com/img/slots/logo/gates-of-hades-logo_218_2009.png' },
+            { id: 18, provider: 'Pragmatic Play', title: 'Waves of Poseidon', url: 'https://www.pragmaticplay.com/en/games/waves-of-poseidon/?gamelang=en&cur=USD', image: 'https://www.slotsonlinecanada.com/cdn/gallery/00002/waves_of_poseidon_online_slot.png' },
+            { id: 19, provider: 'Pragmatic Play', title: 'Eye of Spartacus', url: 'https://www.pragmaticplay.com/en/games/eye-of-spartacus/', image: 'https://bonkku.com/wp-content/uploads/2025/06/eye-of-spartacus.webp' },
+            { id: 20, provider: 'Pragmatic Play', title: 'Lucky Phoenix', url: 'https://www.pragmaticplay.com/en/games/lucky-phoenix/', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfcSobt16n1KMflOA-Zeyq7SpPPfs_PFygag&s' }
+        ];
+        
+        const bannerImages = [
+            'https://scontent.fpnh8-1.fna.fbcdn.net/v/t39.30808-6/456620140_483402784475815_6292000630182629237_n.png?stp=dst-png_s960x960&_nc_cat=110&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=QYqQRCZRkmEQ7kNvwFU-A_Z&_nc_oc=Adm-jfDmYByJlJtuFzHxEbIbdMclaa9eTTnc9T6BatLtFf8T0Rhz8b9RNHpZwuka4qs&_nc_zt=23&_nc_ht=scontent.fpnh8-1.fna&_nc_gid=nFeM_zP95rXH3Ts5MqCbcQ&oh=00_AfXBOdq7ZAULEiRvh7uqATONB5QBPVE8uAolmkT-SvyaMQ&oe=689DDDC3',
+            'https://scontent.fpnh8-1.fna.fbcdn.net/v/t39.30808-6/460594692_551791583945224_6974835158030769740_n.png?stp=dst-png_s960x960&_nc_cat=110&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=MtQd-6eqYbwQ7kNvwH_nUaN&_nc_oc=AdkLcx5X8R3KBcL8cCyurXs-kwkHA79MHA0iAzbcehxBsXJa-G-sri3CTp78382fdFE&_nc_zt=23&_nc_ht=scontent.fpnh8-1.fna&_nc_gid=IKqU6BjqOdowcEWEQVQ5fA&oh=00_AfVGpZIDS3rNEmhSva-n6Gf4hv05N-DOsIA2ip4V9bypPQ&oe=689DE925',
+            'https://scontent.fpnh8-1.fna.fbcdn.net/v/t39.30808-6/509441255_736382759344902_5027043558440036630_n.png?stp=dst-png_s960x960&_nc_cat=110&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=e9Kg2sqo0QAQ7kNvwFRdoTu&_nc_oc=AdkQ6M7hJQO2E73g9OaWXGjUs8H3T3YLJNyeoyK332lZzN11cq6Wj8SQFEj_oFizi68&_nc_zt=23&_nc_ht=scontent.fpnh8-1.fna&_nc_gid=VweTWPTyAV_q5qijK0QN0A&oh=00_AfVvfdK-dO3i9N5K_M4aAKoaGBBUdXLXLwabQeyro3J6ng&oe=689DD365',
+            'https://scontent.fpnh8-3.fna.fbcdn.net/v/t39.30808-6/497472240_664320529837867_5531350946994303325_n.png?stp=dst-png_s960x960&_nc_cat=102&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=KJ5Ugo-GOEIQ7kNvwF5aXq8&_nc_oc=Adl-zd7ZhipvbeinoEC9_7fSrQzg_Zt9uMR-0GsCrdDMwQrOmpLb0INJEgCO0d44QFw&_nc_zt=23&_nc_ht=scontent.fpnh8-3.fna&_nc_gid=HWvRZKgsjDesQ4QOC3IkZg&oh=00_AfV01ECYRZHVMBm7BX4pXWAG_Tm2qIfnlPt5EgtCHdedGw&oe=689DECE9'
+        ];
+
+        // Get references to DOM elements
+        const loginScreen = document.getElementById('login-screen');
+        const loginForm = document.getElementById('login-form');
+        const mainContent = document.getElementById('main-content');
+        const userGreeting = document.getElementById('user-greeting');
+        const userCredit = document.getElementById('user-credit');
+        const jiliGameGrid = document.getElementById('jili-game-grid');
+        const pragmaticPlayGameGrid = document.getElementById('pragmatic-play-game-grid');
+        const gameSearch = document.getElementById('game-search');
+        const toastNotification = document.getElementById('toast-notification');
+        const fallbackMessage = document.getElementById('fallback-message');
+        const bannerWrapper = document.getElementById('banner-wrapper');
+
+        // Initial credit value
+        let credit = 1000;
+
+        /**
+         * Renders the banner images and starts the carousel.
+         */
+        const renderBanner = () => {
+            bannerImages.forEach(src => {
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = 'Promotion Banner';
+                img.className = 'w-full h-auto';
+                bannerWrapper.appendChild(img);
+            });
+
+            let currentIndex = 0;
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % bannerImages.length;
+                const offset = -currentIndex * 100;
+                bannerWrapper.style.transform = `translateX(${offset}%)`;
+            }, 5000); // Change every 5 seconds
+        };
+
+        /**
+         * Renders the game cards in a specific grid.
+         * @param {Array} gamesToRender - The array of game objects to display.
+         * @param {HTMLElement} targetGrid - The grid element to render the games into.
+         */
+        const renderProviderGames = (gamesToRender, targetGrid) => {
+            targetGrid.innerHTML = ''; // Clear previous cards
+            if (gamesToRender.length === 0) {
+                targetGrid.innerHTML = '<p class="col-span-full text-center text-gray-400">រកមិនឃើញហ្គេមទេ។</p>';
+                return;
+            }
+
+            gamesToRender.forEach(game => {
+                // Create a card container
+                const card = document.createElement('div');
+                card.className = 'game-card rounded-2xl shadow-md overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-xl focus-within:ring-2 focus-within:ring-indigo-500 focus-within:ring-offset-2';
+                
+                // Construct the inner HTML for the card using a template literal
+                card.innerHTML = `
+                    <img src="${game.image}" alt="Image for ${game.title}" class="game-card-image">
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 text-xs font-semibold text-white bg-indigo-500 rounded-full mb-3">${game.provider}</span>
+                        <h2 class="text-xl font-semibold text-white mb-2">${game.title}</h2>
+                        <p class="text-gray-400 text-sm mb-4">Game ID: #${game.id}</p>
+                        <button onclick="openGame('${game.url}')"
+                                class="w-full bg-indigo-600 text-white font-medium py-3 px-4 rounded-xl shadow-lg hover:bg-indigo-700 transition duration-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                                aria-label="លេងហ្គេម ${game.provider} ${game.title}">
+                            លេងហ្គេម
+                        </button>
+                    </div>
+                `;
+                targetGrid.appendChild(card);
+            });
+        };
+
+        /**
+         * Renders games for all providers.
+         * @param {Array} gamesToRender - Optional array to filter, otherwise uses the full list.
+         */
+        const renderGameSections = (gamesToRender = games) => {
+            const jiliGames = gamesToRender.filter(game => game.provider === 'JILI');
+            const pragmaticPlayGames = gamesToRender.filter(game => game.provider === 'Pragmatic Play');
+
+            renderProviderGames(jiliGames, jiliGameGrid);
+            renderProviderGames(pragmaticPlayGames, pragmaticPlayGameGrid);
+        };
+
+        /**
+         * Opens the game URL in a new tab and shows a toast notification.
+         * @param {string} url - The URL of the game.
+         */
+        const openGame = (url) => {
+            toastNotification.classList.add('show');
+            fallbackMessage.classList.add('hidden');
+
+            const newWindow = window.open(url, '_blank', 'noopener,noreferrer');
+
+            if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                setTimeout(() => {
+                    fallbackMessage.classList.remove('hidden');
+                    toastNotification.classList.remove('show');
+                }, 1500);
+            } else {
+                setTimeout(() => {
+                    toastNotification.classList.remove('show');
+                }, 1500);
+            }
+        };
+
+        /**
+         * Handles the login process.
+         */
+        loginForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username && password) {
+                // For a real app, you would validate credentials here.
+                // For this example, we just check if fields are not empty.
+                sessionStorage.setItem('isLoggedIn', 'true');
+                sessionStorage.setItem('username', username);
+                sessionStorage.setItem('credit', credit);
+                
+                checkLoginStatus();
+            } else {
+                alert('សូមបញ្ចូលឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់');
+            }
+        });
+
+        /**
+         * Handles deposit and withdraw buttons.
+         */
+        document.getElementById('deposit-btn').addEventListener('click', () => {
+            credit += 100;
+            sessionStorage.setItem('credit', credit);
+            updateUserInfo();
+        });
+
+        document.getElementById('withdraw-btn').addEventListener('click', () => {
+            if (credit >= 100) {
+                credit -= 100;
+                sessionStorage.setItem('credit', credit);
+                updateUserInfo();
+            } else {
+                alert('ឥណទានមិនគ្រប់គ្រាន់!');
+            }
+        });
+
+        /**
+         * Updates the user info displayed in the header.
+         */
+        const updateUserInfo = () => {
+            const username = sessionStorage.getItem('username');
+            credit = parseInt(sessionStorage.getItem('credit'), 10);
+            userGreeting.textContent = `សួស្ដី, ${username}`;
+            userCredit.textContent = `ឥណទាន: $${credit}`;
+        };
+
+        /**
+         * Checks the login status on page load and updates the UI accordingly.
+         */
+        const checkLoginStatus = () => {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                loginScreen.classList.add('hidden');
+                mainContent.classList.remove('hidden');
+                updateUserInfo();
+            } else {
+                loginScreen.classList.remove('hidden');
+                mainContent.classList.add('hidden');
+            }
+        };
+
+        // Event listener for the search input
+        gameSearch.addEventListener('input', (event) => {
+            const query = event.target.value.toLowerCase();
+            const filteredGames = games.filter(game =>
+                game.title.toLowerCase().includes(query) ||
+                game.provider.toLowerCase().includes(query)
+            );
+            renderGameSections(filteredGames);
+        });
+
+        // Initial calls to set up the page
+        checkLoginStatus();
+        renderGameSections();
+        renderBanner();
+    </script>
+
+</body>
+</html>
